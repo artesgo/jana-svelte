@@ -5,20 +5,23 @@
 	import { youTubeEmbed } from '$lib/youtube';
 	import { onMount } from 'svelte';
 	import { scale } from 'svelte/transition';
-	// const facade = pathFacade();
 	let {
 		images,
 		link = false,
 		cols = 3,
 		controls = false
 	}: { images: GalleryItem[]; link: boolean; cols: number; controls: boolean } = $props();
-	const imagesDividedByCols = $derived(splitArrayIntoCols(images));
+	let galleryWidth = $state(0);
+	const effectiveCols = $derived(
+		Math.max(1, Math.min(cols, Math.floor((galleryWidth + 8) / (275 + 8))))
+	);
+	const imagesDividedByCols = $derived(splitArrayIntoCols(images, effectiveCols));
 
-	function splitArrayIntoCols(list: GalleryItem[]) {
-		const _cols = Math.min(list.length, cols);
+	function splitArrayIntoCols(list: GalleryItem[], _cols: number) {
+		_cols = Math.min(list.length, _cols);
 		const length = Math.ceil(list.length / _cols);
 		const result = [];
-		for (let i = 0; i < cols; i++) {
+		for (let i = 0; i < _cols; i++) {
 			result.push(list.slice(i * length, (i + 1) * length));
 		}
 		return result;
@@ -43,9 +46,9 @@
 	</div>
 {/if}
 
-<div class="flex gap-2">
+<div class="flex gap-2" bind:clientWidth={galleryWidth}>
 	{#each imagesDividedByCols as col}
-		<div class={'flex w-1/2 flex-col gap-2'} transition:scale>
+		<div class={'flex min-w-0 flex-1 flex-col gap-2'} transition:scale>
 			{#each col as item}
 				{@const video = item.url ? youTubeEmbed(item.url) : null}
 				{#if video}
