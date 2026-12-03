@@ -1,7 +1,7 @@
 import type { GalleryItem } from './gallary.svelte';
 
 export const windows: GalleryItem[] = [
-	{ category: 'window', path: 'abundance.jpeg', short: 'abundance' },
+	{ category: 'window', url: 'https://youtube.com/embed/k6JQc2BdvQo', short: 'mural short' },
 	{ category: 'window', path: 'blossom.jpeg', short: 'blossom' },
 	{ category: 'window', path: 'on the lake.jpeg', short: 'on_the_lake' },
 	{ category: 'window', path: 'ranch.jpeg', short: 'ranch' },

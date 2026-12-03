@@ -2,6 +2,7 @@
 	import { dev } from '$app/environment';
 	import type { GalleryItem } from '$lib/gallary.svelte';
 	import { assetBaseUrl } from '$lib/image';
+	import { youTubeEmbed } from '$lib/youtube';
 	import { onMount } from 'svelte';
 	import { scale } from 'svelte/transition';
 	// const facade = pathFacade();
@@ -46,7 +47,18 @@
 	{#each imagesDividedByCols as col}
 		<div class={'flex w-1/2 flex-col gap-2'} transition:scale>
 			{#each col as item}
-				{#if link}
+				{@const video = item.url ? youTubeEmbed(item.url) : null}
+				{#if video}
+					<iframe
+						class="aspect-video w-full"
+						src={video}
+						title={item.title ?? 'YouTube video'}
+						loading="lazy"
+						height="560"
+						width="315"
+						allowfullscreen
+					></iframe>
+				{:else if link}
 					<a href="/gallery/full/{item.short}">
 						<img src={item.url || path + '/' + item.category + '/' + item.path} alt="" />
 					</a>
@@ -60,6 +72,11 @@
 
 <style>
 	img {
+		border-radius: 10px;
+	}
+
+	iframe {
+		border: 0;
 		border-radius: 10px;
 	}
 </style>
